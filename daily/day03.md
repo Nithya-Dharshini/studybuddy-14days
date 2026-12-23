@@ -3,6 +3,19 @@
 ## Goal
 Run the same prompts on different models, including a local one, and choose a model for StudyBuddy.
 
+## Previous day (Day 2)
+- Set up a virtual environment for the project.
+- Made my first LLM call using LangChain and Groq.
+- Created `get_llm()` in `studybuddy/llm.py`.
+- Pushed the work to GitHub.
+
+## Plan for today (Day 3)
+- Learn the difference between open-weight and closed models.
+- Install Ollama and run a small model on my laptop.
+- Let `get_llm()` switch between Groq and Ollama using `LLM_PROVIDER`.
+- Compare three models on the same three prompts.
+- Choose a model for StudyBuddy, then push the work to GitHub.
+
 ## Key ideas
 - **Open-weight models** (Llama, Gemma, Mistral, gpt-oss) can be downloaded and run yourself, subject to their licences.
 - **Closed models** (GPT, Gemini, Claude) are used through the provider's app or API.
