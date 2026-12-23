@@ -22,7 +22,7 @@ Run the same prompts on different models, including a local one, and choose a mo
 - **Ollama** runs models on my laptop: private and no per-call fee, but limited by my hardware.
 - **Groq** runs models in the cloud: fast, but data leaves my laptop and there are rate limits.
 - **LangChain** gives a common interface, so switching models needs very little code.
-- - **LangChain ecosystem:** `langchain-core` (shared basics), `langchain` (higher-level tools), `langchain-groq` and `langchain-ollama` (connect to providers), LangGraph (agent workflows), LangSmith (tracing and testing).
+- **LangChain ecosystem:** `langchain-core` (shared basics), `langchain` (higher-level tools), `langchain-groq` and `langchain-ollama` (connect to providers), LangGraph (agent workflows), LangSmith (tracing and testing).
 
 ## What I did and why
 
