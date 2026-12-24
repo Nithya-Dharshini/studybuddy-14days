@@ -25,17 +25,7 @@ Moving from a single model call to a workflow: prompt templates joined into chai
 - **`.batch()`:** runs a chain on many inputs at once.
 - **Workflow versus agent:** in a workflow I decide the steps; in an agent the model decides.
 
-## Diagram: how `explain_chain` works
-
-```mermaid
-flowchart LR
-    A["Input: level + topic"] --> B["Explain prompt"]
-    B --> C["Model"]
-    C --> D["StrOutputParser"]
-    D --> E["Output: explanation text"]
-```
-
-## Diagram: how `study_chain` works
+## Diagram: how the chains work
 
 ```mermaid
 flowchart TD
