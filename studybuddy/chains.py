@@ -30,6 +30,24 @@ study_chain = (
     | parser
 )
 
+from studybuddy.llm import get_llm
+from studybuddy.schemas import FlashcardSet, Quiz
+
+def make_flashcards(topic: str, n: int = 5) -> FlashcardSet:
+    prompt = ChatPromptTemplate.from_template(
+        "Make {n} beginner flashcards about {topic}."
+    )
+    chain = prompt | get_llm().with_structured_output(FlashcardSet)
+    return chain.invoke({"topic": topic, "n": n})
+
+def make_quiz(topic: str, n: int = 3) -> Quiz:
+    prompt = ChatPromptTemplate.from_template(
+        "Write {n} beginner multiple-choice questions about {topic}. "
+        "Each has exactly four options and one correct answer."
+    )
+    chain = prompt | get_llm().with_structured_output(Quiz)
+    return chain.invoke({"topic": topic, "n": n})
+
 if __name__ == "__main__":
     # Challenge: the same topic at different levels
     for level in ["school", "college", "professional"]:
