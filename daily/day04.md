@@ -39,21 +39,16 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A["Input: level + topic"] --> B
-
-    subgraph S1["Step 1: explain_chain"]
-        B["Explain prompt"] --> C["Model"] --> D["StrOutputParser"]
-    end
-
-    D -->|"explanation text"| E["Wrap as {text: ...}"]
-    E --> F
-
-    subgraph S2["Step 2: revision points"]
-        F["Points prompt"] --> G["Model"] --> H["StrOutputParser"]
-    end
-
+    A["Input: level + topic"] --> B["Step 1: Explain prompt"]
+    B --> C["Step 1: Model"]
+    C --> D["Step 1: StrOutputParser"]
+    D --> E["Wrap explanation as text"]
+    E --> F["Step 2: Points prompt"]
+    F --> G["Step 2: Model"]
+    G --> H["Step 2: StrOutputParser"]
     H --> I["Output: 3 revision points"]
 ```
+Step 1 is `explain_chain`. Steps 1 and 2 together make `study_chain`.
 
 ## What I did and why
 
