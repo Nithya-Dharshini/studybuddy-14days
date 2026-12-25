@@ -107,6 +107,7 @@ python -m studybuddy.chat 4    # keep the last 4 messages
 | Last 4 messages | History stayed at 5 (with the system message); name and date were forgotten |
 | `stop`, with trimming | The next explanation had no quiz question |
 | `quiz me` | Quiz questions came back |
+
 With the last 4 messages kept, my first message (name and exam date) was dropped after the third exchange, so the fourth question could not be answered.
 
 The model's SQL also needed checking:
