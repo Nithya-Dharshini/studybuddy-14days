@@ -1,0 +1,71 @@
+import streamlit as st
+
+from studybuddy.chains import study_chain, make_flashcards
+from studybuddy.chat import chat
+
+st.set_page_config(page_title="StudyBuddy", page_icon="📚")
+st.title("📑 StudyBuddy")
+
+# 1. Things to remember between reruns
+defaults = {"history": [], "messages": [], "view": "chat",
+            "notes": "", "cards": None}
+for key, value in defaults.items():
+    if key not in st.session_state:
+        st.session_state[key] = value
+
+# 2. Sidebar
+with st.sidebar:
+    st.header("Study tools")
+    topic = st.text_input("Topic", placeholder="SQL joins").strip()
+    level = st.selectbox("Level", ["school", "college", "professional"], index=1)
+    explain = st.button("Explain")
+    flash = st.button("Flashcards")
+    if st.button("Back to chat"):
+        st.session_state.view = "chat"
+
+if (explain or flash) and not topic:
+    st.sidebar.warning("Type a topic first.")
+elif explain:
+    try:
+        with st.spinner("Explaining..."):
+            st.session_state.notes = study_chain.invoke(
+                {"topic": topic, "level": level})
+        st.session_state.view = "explain"
+    except Exception as e:
+        st.error(f"Could not explain: {e}")
+elif flash:
+    try:
+        with st.spinner("Making flashcards..."):
+            st.session_state.cards = make_flashcards(topic)
+        st.session_state.view = "cards"
+    except Exception as e:
+        st.error(f"Could not make flashcards: {e}")
+
+# 3. Main area
+if st.session_state.view == "explain":
+    st.subheader("Revision points")
+    st.markdown(st.session_state.notes)
+
+elif st.session_state.view == "cards":
+    deck = st.session_state.cards
+    st.subheader(f"Flashcards: {deck.topic}")
+    for i, card in enumerate(deck.cards, start=1):
+        with st.expander(f"{i}. {card.question}"):
+            st.write(card.answer)
+
+else:
+    for m in st.session_state.messages:
+        st.chat_message(m["role"]).write(m["content"])
+
+    if prompt := st.chat_input("Ask me anything you are studying"):
+        st.chat_message("user").write(prompt)
+        try:
+            reply, st.session_state.history = chat(
+                st.session_state.history, prompt, keep=10)
+            st.chat_message("assistant").write(reply)
+            st.session_state.messages += [
+                {"role": "user", "content": prompt},
+                {"role": "assistant", "content": reply},
+            ]
+        except Exception as e:
+            st.error(f"Could not reply: {e}")

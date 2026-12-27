@@ -12,7 +12,8 @@ explain_prompt = ChatPromptTemplate.from_messages([
      "Plain text only, no tables or headings. "
      "For school: everyday analogy, no jargon. "
      "For college: correct terms and one short example. "
-     "For professional: trade-offs and common pitfalls, skip the basics."),
+     "For professional: trade-offs and common pitfalls, skip the basics. "
+     "Use MySQL syntax in any SQL example."),
     ("human", "Explain {topic}."),
 ])
 explain_chain = explain_prompt | llm | parser
@@ -35,14 +36,14 @@ from studybuddy.schemas import FlashcardSet, Quiz
 
 def make_flashcards(topic: str, n: int = 5) -> FlashcardSet:
     prompt = ChatPromptTemplate.from_template(
-        "Make {n} beginner flashcards about {topic}."
+        "Make {n} beginner flashcards about {topic}. Use MySQL only."
     )
     chain = prompt | get_llm().with_structured_output(FlashcardSet)
     return chain.invoke({"topic": topic, "n": n})
 
 def make_quiz(topic: str, n: int = 3) -> Quiz:
     prompt = ChatPromptTemplate.from_template(
-        "Write {n} beginner multiple-choice questions about {topic}. "
+        "Write {n} beginner multiple-choice questions about {topic}. Use MySQL only. "
         "Each has exactly four options and one correct answer."
     )
     chain = prompt | get_llm().with_structured_output(Quiz)
