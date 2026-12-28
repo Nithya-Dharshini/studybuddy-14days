@@ -1,6 +1,7 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from studybuddy.llm import get_llm
+from studybuddy.schemas import FlashcardSet, Quiz
 
 llm = get_llm()
 parser = StrOutputParser()
@@ -31,9 +32,6 @@ study_chain = (
     | parser
 )
 
-from studybuddy.llm import get_llm
-from studybuddy.schemas import FlashcardSet, Quiz
-
 def make_flashcards(topic: str, n: int = 5) -> FlashcardSet:
     prompt = ChatPromptTemplate.from_template(
         "Make {n} beginner flashcards about {topic}. Use MySQL only."
@@ -48,6 +46,25 @@ def make_quiz(topic: str, n: int = 3) -> Quiz:
     )
     chain = prompt | get_llm().with_structured_output(Quiz)
     return chain.invoke({"topic": topic, "n": n})
+
+# Step 3: summarise documents (stuff if short, map-reduce if long)
+summarise_chain = (
+    ChatPromptTemplate.from_template(
+        "Summarise for a beginner in 5 bullets, using only this text:\n\n{text}"
+    )
+    | llm
+    | parser
+).with_retry(stop_after_attempt=6)
+
+def summarise_docs(docs):
+    text = "\n\n".join(d.page_content for d in docs).strip()
+    if not text:
+        return "No readable notes found in data/."
+    if len(text) <= 8000:
+        return summarise_chain.invoke({"text": text})
+    chunks = [text[i:i + 8000] for i in range(0, len(text), 8000)]
+    parts = summarise_chain.batch([{"text": c} for c in chunks], config={"max_concurrency": 1})
+    return summarise_chain.invoke({"text": "\n\n".join(parts)})
 
 if __name__ == "__main__":
     # Challenge: the same topic at different levels

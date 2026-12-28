@@ -1,14 +1,15 @@
 import streamlit as st
 
-from studybuddy.chains import study_chain, make_flashcards
+from studybuddy.chains import study_chain, make_flashcards, summarise_docs
 from studybuddy.chat import chat
+from studybuddy.loaders import load_all
 
 st.set_page_config(page_title="StudyBuddy", page_icon="📚")
 st.title("📑 StudyBuddy")
 
 # 1. Things to remember between reruns
 defaults = {"history": [], "messages": [], "view": "chat",
-            "notes": "", "cards": None}
+            "notes": "", "cards": None, "summary": ""}
 for key, value in defaults.items():
     if key not in st.session_state:
         st.session_state[key] = value
@@ -20,6 +21,7 @@ with st.sidebar:
     level = st.selectbox("Level", ["school", "college", "professional"], index=1)
     explain = st.button("Explain")
     flash = st.button("Flashcards")
+    summarise = st.button("Summarise my notes")
     if st.button("Back to chat"):
         st.session_state.view = "chat"
 
@@ -40,6 +42,13 @@ elif flash:
         st.session_state.view = "cards"
     except Exception as e:
         st.error(f"Could not make flashcards: {e}")
+elif summarise:
+    try:
+        with st.spinner("Reading your notes... this can take a few minutes."):
+            st.session_state.summary = summarise_docs(load_all("data"))
+        st.session_state.view = "summary"
+    except Exception as e:
+        st.error(f"Could not summarise: {e}")
 
 # 3. Main area
 if st.session_state.view == "explain":
@@ -52,6 +61,10 @@ elif st.session_state.view == "cards":
     for i, card in enumerate(deck.cards, start=1):
         with st.expander(f"{i}. {card.question}"):
             st.write(card.answer)
+
+elif st.session_state.view == "summary":
+    st.subheader("Summary of my notes")
+    st.markdown(st.session_state.summary)
 
 else:
     for m in st.session_state.messages:

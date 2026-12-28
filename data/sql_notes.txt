@@ -1,0 +1,4 @@
+SQL order of execution: FROM, JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.
+WHERE filters rows before grouping. HAVING filters groups after grouping.
+GROUP BY returns one row per group. Window functions keep every row.
+LEFT JOIN keeps all rows from the left table, with NULL where nothing matches.

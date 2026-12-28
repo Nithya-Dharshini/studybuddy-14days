@@ -3,3 +3,6 @@ langchain-groq
 python-dotenv
 langchain-ollama
 streamlit
+langchain-community
+pypdf
+beautifulsoup4
