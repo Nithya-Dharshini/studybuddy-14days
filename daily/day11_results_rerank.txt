@@ -1,0 +1,30 @@
+
+--- Q1: What is a cross join?
+A cross join returns the Cartesian product of rows from the tables in the join – it combines each row from the first table with every row from the second table and does not apply any join predicate. The result can later be filtered with a WHERE clause if desired. [data/Join.pdf p.2]
+Retrieved: ['data/Join.pdf p.1', 'data/Join.pdf p.2', 'data/Join.pdf p.3', 'data/Join.pdf p.7']
+
+--- Q2: What is an inner join?
+An inner join (often just called a join) combines rows from two tables by matching column values according to a join‑predicate. It creates a new result table that contains only those pairs of rows where the specified columns have matching values, effectively stitching the two tables together on those fields.  
+
+**Sources:** [data/Join.pdf p.3] [data/Join.pdf p.1]
+Retrieved: ['data/Join.pdf p.1', 'data/Join.pdf p.10', 'data/Join.pdf p.3', 'data/Join.pdf p.5']
+
+--- Q3: What is a left outer join?
+A left outer join (or simply left join) returns every row from the left‑hand table and the matching rows from the right‑hand table. If a row from the left table has no matching row in the right table, the result still includes that left‑table row, but the columns from the right table are filled with NULL values. In other words, it returns all the rows you would get from an inner join plus any additional rows from the left table that do not match the right table. [data/Join.pdf p.8]
+Retrieved: ['data/Join.pdf p.5', 'data/Join.pdf p.8', 'data/Join.pdf p.9']
+
+--- Q4: What is a self-join?
+A self‑join is a join operation where a table is joined to itself. [Join.pdf p.10]
+Retrieved: ['data/Join.pdf p.10', 'data/Join.pdf p.3', 'data/Join.pdf p.5', 'data/Join.pdf p.6', 'data/Join.pdf p.7']
+
+--- Q5: What is the difference between WHERE and HAVING?
+WHERE filters rows before any grouping takes place, while HAVING filters the groups **after** the GROUP BY has been applied. [I used data/sql_notes.txt p.-]
+Retrieved: ['data/Join.pdf p.1', 'data/Join.pdf p.14', 'data/Join.pdf p.5', 'data/Join.pdf p.8', 'data/Join.pdf p.9', 'data/sql_notes.txt p.-']
+
+--- Q6: What is a transformer?
+I don't know from these notes.
+Retrieved: ['data/Join.pdf p.13', 'data/Join.pdf p.5', 'data/Join.pdf p.6', 'data/Window function.pdf p.1']
+
+--- Q7: What is the capital of France?
+I don't know from these notes.
+Retrieved: ['data/Join.pdf p.12', 'data/Join.pdf p.13', 'data/Join.pdf p.14', 'data/Join.pdf p.3', 'data/Join.pdf p.7', 'data/Join.pdf p.8']

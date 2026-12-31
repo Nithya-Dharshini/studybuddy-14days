@@ -3,13 +3,14 @@ import streamlit as st
 from studybuddy.chains import study_chain, make_flashcards, summarise_docs
 from studybuddy.chat import chat
 from studybuddy.loaders import load_all
+from studybuddy.rag import rag_chain, page_label
 
 st.set_page_config(page_title="StudyBuddy", page_icon="📚")
 st.title("📑 StudyBuddy")
 
 # 1. Things to remember between reruns
 defaults = {"history": [], "messages": [], "view": "chat",
-            "notes": "", "cards": None, "summary": ""}
+            "notes": "", "cards": None, "summary": "", "rag": None}
 for key, value in defaults.items():
     if key not in st.session_state:
         st.session_state[key] = value
@@ -22,6 +23,8 @@ with st.sidebar:
     explain = st.button("Explain")
     flash = st.button("Flashcards")
     summarise = st.button("Summarise my notes")
+    if st.button("Ask my notes"):
+        st.session_state.view = "ask"
     if st.button("Back to chat"):
         st.session_state.view = "chat"
 
@@ -65,6 +68,30 @@ elif st.session_state.view == "cards":
 elif st.session_state.view == "summary":
     st.subheader("Summary of my notes")
     st.markdown(st.session_state.summary)
+
+elif st.session_state.view == "ask":
+    st.subheader("Ask my notes")
+    with st.form("ask_form"):
+        question = st.text_input("Your question")
+        submitted = st.form_submit_button("Ask")
+
+    if submitted and question.strip():
+        st.session_state.rag = None
+        try:
+            with st.spinner("Searching your notes..."):
+                st.session_state.rag = rag_chain.invoke(question.strip())
+        except Exception as e:
+            st.error(f"Could not answer: {e}")
+
+    result = st.session_state.rag
+    if result:
+        st.markdown(f"**Q:** {result['question']}")
+        st.markdown(result["answer"])
+        if "know from these notes" not in result["answer"]:
+            with st.expander("Sources (passages given to the model)"):
+                for d in result["docs"]:
+                    st.markdown(f"**{d.metadata.get('source')}, page {page_label(d)}**")
+                    st.text(d.page_content)
 
 else:
     for m in st.session_state.messages:

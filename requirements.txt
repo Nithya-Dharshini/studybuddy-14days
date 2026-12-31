@@ -6,3 +6,7 @@ streamlit
 langchain-community
 pypdf
 beautifulsoup4
+sentence-transformers
+langchain-huggingface
+langchain-chroma
+langchain-text-splitters

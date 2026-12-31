@@ -1,0 +1,32 @@
+
+--- Q1: What is a cross join?
+A cross join returns the Cartesian product of the rows from the tables being joined – it combines each row from the first table with every row from the second table. It does not apply any predicate to filter rows; any filtering must be done later with a WHERE clause, and the join can be expressed as an inner join with an always‑true condition. [data/Join.pdf p.2][data/Join.pdf p.3]
+Retrieved: ['data/Join.pdf p.2', 'data/Join.pdf p.3', 'data/Join.pdf p.5', 'data/Join.pdf p.7']
+
+--- Q2: What is an inner join?
+An inner join (also just called a join) returns only those rows from the two tables that have matching column values. It builds a new result table by combining the columns of the two tables (A and B) according to the join‑predicate, comparing each row of A with each row of B and keeping only the pairs that satisfy the predicate.  
+
+Source: [data/Join.pdf p.3]
+Retrieved: ['data/Join.pdf p.12', 'data/Join.pdf p.13', 'data/Join.pdf p.3', 'data/Join.pdf p.5', 'data/Join.pdf p.8']
+
+--- Q3: What is a left outer join?
+A left outer join (often just called a left join) returns every row from the “left” table in the join. For each left‑table row, if the join condition finds matching rows in the right table, those rows are combined; if no match is found, the result still includes the left‑table row but fills the columns from the right table with NULL values. In other words, the result always contains all rows of the left table, regardless of whether a matching row exists in the right table【data/Join.pdf p.8】.  
+
+Right and left outer joins are functionally equivalent—one can replace the other by swapping the table order【data/Join.pdf p.9】.
+Retrieved: ['data/Join.pdf p.13', 'data/Join.pdf p.3', 'data/Join.pdf p.8', 'data/Join.pdf p.9']
+
+--- Q4: What is a self-join?
+I don't know from these notes.
+Retrieved: ['data/Join.pdf p.1', 'data/Join.pdf p.12', 'data/Join.pdf p.13', 'data/Join.pdf p.3', 'data/Join.pdf p.5', 'data/Join.pdf p.6']
+
+--- Q5: What is the difference between WHERE and HAVING?
+I don't know from these notes.
+Retrieved: ['data/Join.pdf p.11', 'data/Join.pdf p.12', 'data/Join.pdf p.14', 'data/Join.pdf p.4', 'data/Join.pdf p.5', 'data/Join.pdf p.6']
+
+--- Q6: What is a transformer?
+I don't know from these notes.
+Retrieved: ['data/Join.pdf p.1', 'data/Join.pdf p.5', 'data/Join.pdf p.6']
+
+--- Q7: What is the capital of France?
+I don't know from these notes.
+Retrieved: ['data/Group by.pdf p.1', 'data/Join.pdf p.11', 'data/Join.pdf p.5', 'data/Window function.pdf p.1', 'data/sql_notes.txt p.-']
