@@ -1,7 +1,5 @@
 # Day 13: My first AI Agent in n8n (StudyBuddy v0.3)
 
-Date: 2 January 2027
-
 ## Goal
 
 Build an AI Agent in n8n that has a chat trigger, a chat model, memory and tools, and that decides which tool to call for each question.
