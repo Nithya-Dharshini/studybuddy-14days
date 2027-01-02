@@ -1,0 +1,201 @@
+{
+  "name": "Day 13 - StudyBuddy Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -512,
+        -80
+      ],
+      "id": "5e8e4688-5222-4efb-85dd-0cd7a578d975",
+      "name": "When chat message received",
+      "webhookId": "7d9cb358-abcf-4fef-8340-0539401b5a47"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are StudyBuddy, a friendly AI study assistant for beginners.\nRules:\n1. Use the Wikipedia tool whenever you need background facts or dates.\n2. Always use the Calculator tool for arithmetic instead of guessing.\n3. Use the HTTP Request tool when asked to define a single English word.\n4. Keep every reply under 150 words, including the final question. Use no more than 3 short points.\n5. End every explanation with one short check-your-understanding question."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -256,
+        -80
+      ],
+      "id": "09a4710c-a679-42f1-97a0-f7a6b38e10df",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        112
+      ],
+      "id": "0df55952-7a6c-40fd-99c4-76231af7c744",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "EAsr4XyTbU9bpGUf",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -256,
+        128
+      ],
+      "id": "20c00686-91fb-469d-830e-37a6884cf4d9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        144
+      ],
+      "id": "f6c73e25-c4a6-4e41-87c1-97b1d7bb1007",
+      "name": "Wikipedia"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        16,
+        144
+      ],
+      "id": "8b68c122-1dc3-444a-9c54-0a19f6381e58",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Look up the dictionary definition of a single English word.",
+        "url": "https://api.datamuse.com/words",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "sp",
+              "value": "={{ $fromAI('word', 'The single English word to define', 'string') }}"
+            },
+            {
+              "name": "md",
+              "value": "d"
+            },
+            {
+              "name": "max",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        144,
+        48
+      ],
+      "id": "905b7909-2934-4ede-bb49-2eac427782e8",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8a14efa0-f4b8-405a-bf46-686add5e8d0f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ea519709a2347fe30823593f945829856ad1d6d57958b5fbfba880079640c0a4"
+  },
+  "nodeGroups": [],
+  "id": "DHqovImu54OMl9ZW",
+  "tags": []
+}
